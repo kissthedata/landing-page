@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>룩노트 - AI로 똑똑한 노트 복습</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>룩노트</h1>
+            </div>
+            <nav class="nav">
+                <a href="#features">기능</a>
+                <a href="#demo">체험하기</a>
+                <a href="https://write-study.vercel.app?utm_source=imweb&utm_medium=landingpage&utm_id=looknote" class="cta-button">서비스 이용하기</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content scroll-animate fade-in-left">
+            </div>
+            <div class="hero-visual scroll-animate fade-in-right animate-delay-200">
+                        <div class="note-preview"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Section -->
+    <section id="demo" class="demo-section">
+        <div class="container">
+            <h3 class="scroll-animate fade-in-up">실제로 체험해보세요</h3>
+            <p class="scroll-animate fade-in-up animate-delay-100">샘플 이미지를 오른쪽 박스로 드래그하면 룩노트의 마법을 경험할 수 있습니다</p>
+
+            <div class="demo-container">
+                <div class="sample-images scroll-animate fade-in-left animate-delay-200">
+                    <h4>샘플 노트 이미지</h4>
+                    <div class="sample-single">
+                        <img src=".claude/images/sample.jpg" alt="샘플 노트" class="sample-image" draggable="true" data-sample="sample">
+                    </div>
+                </div>
+
+                <div class="upload-area scroll-animate fade-in-right animate-delay-300" id="uploadArea">
+                    <div class="upload-content">
+                        <div class="upload-icon"></div>
+                        <p>샘플 이미지를 여기로 드래그하세요</p>
+                        <span>또는 클릭하여 파일을 선택하세요</span>
+                        <input type="file" id="fileInput" accept="image/*" style="display: none;">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analysis Results -->
+            <div class="analysis-results" id="analysisResults" style="display: none;">
+                <div class="ocr-section">
+                    <h4>OCR 검출 중...</h4>
+                    <div class="loading-bar">
+                        <div class="progress"></div>
+                    </div>
+                </div>
+
+                <div class="ai-summary" id="aiSummary" style="display: none;">
+                    <h4>AI 학습 요약</h4>
+                    <div class="summary-content">
+                        <div class="summary-box">
+                            <h5>주요 개념</h5>
+                            <ul id="keyConcepts"></ul>
+                        </div>
+                        <div class="summary-box">
+                            <h5>핵심 내용</h5>
+                            <p id="mainContent"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="quiz-section" id="quizSection" style="display: none;">
+                    <h4>복습 퀴즈</h4>
+                    <div class="quiz-options">
+                        <button class="quiz-btn" data-type="keyword">키워드별 퀴즈</button>
+                        <button class="quiz-btn" data-type="note">백지노트 기반 퀴즈</button>
+                    </div>
+                    <div class="quiz-preview" id="quizPreview"></div>
+                </div>
+
+                <div class="mindmap-section" id="mindmapSection" style="display: none;">
+                    <h4>마인드맵</h4>
+                    <div class="mindmap-container">
+                        <div class="mindmap-preview">
+                            <div class="central-node">핵심 주제</div>
+                            <div class="branch-node branch-1">주요 개념 1</div>
+                            <div class="branch-node branch-2">주요 개념 2</div>
+                            <div class="branch-node branch-3">주요 개념 3</div>
+                        </div>
+                        <button class="mindmap-btn">마인드맵 관리하기</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <h3 class="scroll-animate fade-in-up">룩노트만의 특별한 기능</h3>
+
+            <div class="feature-slider" id="featureSlider">
+                <!-- Slide 1: OCR 검출 -->
+                <div class="feature-slide active" data-slide="0">
+                    <div class="slide-content">
+                        <div class="phone-showcase scroll-animate fade-in-left">
+                            <div class="phone-frame">
+                                <img src=".claude/images/ocr-screen.jpg" alt="OCR 검출 화면" class="app-screen">
+                            </div>
+                        </div>
+                        <div class="feature-info scroll-animate fade-in-right animate-delay-200">
+                            <h4>정확한 OCR 검출</h4>
+                            <p>손글씨까지 정확하게 인식하여 디지털 텍스트로 변환합니다. 복잡한 수식이나 다양한 글꼴도 높은 정확도로 인식하여 학습 효율성을 극대화합니다.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 2: AI 학습 요약 -->
+                <div class="feature-slide" data-slide="1">
+                    <div class="slide-content">
+                        <div class="phone-showcase scroll-animate fade-in-left">
+                            <div class="phone-frame">
+                                <img src=".claude/images/ai-summary-screen.jpg" alt="AI 학습 요약 화면" class="app-screen">
+                            </div>
+                        </div>
+                        <div class="feature-info scroll-animate fade-in-right animate-delay-200">
+                            <h4>AI 학습 요약</h4>
+                            <p>복잡한 내용을 핵심만 뽑아 이해하기 쉽게 요약해줍니다. AI가 중요한 개념과 키워드를 자동으로 추출하여 효율적인 복습이 가능합니다.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 3: 맞춤형 퀴즈 -->
+                <div class="feature-slide" data-slide="2">
+                    <div class="slide-content">
+                        <div class="phone-showcase scroll-animate fade-in-left">
+                            <div class="phone-frame">
+                                <img src=".claude/images/quiz-screen.jpg" alt="퀴즈 화면" class="app-screen">
+                            </div>
+                        </div>
+                        <div class="feature-info scroll-animate fade-in-right animate-delay-200">
+                            <h4>맞춤형 퀴즈</h4>
+                            <p>키워드별, 백지노트 기반 다양한 형태의 복습 퀴즈를 제공합니다. 개인의 학습 패턴에 맞춰 최적화된 문제로 실력을 향상시킬 수 있습니다.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 4: 시각적 마인드맵 -->
+                <div class="feature-slide" data-slide="3">
+                    <div class="slide-content">
+                        <div class="phone-showcase scroll-animate fade-in-left">
+                            <div class="phone-frame">
+                                <img src=".claude/images/mindmap-screen.jpg" alt="마인드맵 화면" class="app-screen">
+                            </div>
+                        </div>
+                        <div class="feature-info scroll-animate fade-in-right animate-delay-200">
+                            <h4>시각적 마인드맵</h4>
+                            <p>학습 내용을 직관적인 마인드맵으로 시각화하여 기억에 도움을 줍니다. 개념 간의 연관성을 한눈에 파악하고 체계적으로 학습할 수 있습니다.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide-indicators" id="slideIndicators">
+                <span class="indicator active" data-slide="0"></span>
+                <span class="indicator" data-slide="1"></span>
+                <span class="indicator" data-slide="2"></span>
+                <span class="indicator" data-slide="3"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h3 class="scroll-animate fade-in-up">지금 바로 시작해보세요</h3>
+            <p class="scroll-animate fade-in-up animate-delay-100">백지 노트를 스마트한 학습 도구로 바꿔보세요</p>
+            <a href="https://write-study.vercel.app?utm_source=imweb&utm_medium=landingpage&utm_id=looknote" class="cta-button large scroll-animate fade-in-scale animate-delay-200">룩노트 시작하기</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 룩노트. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
