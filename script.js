@@ -1,6 +1,5 @@
 // DOM 요소들
 const uploadArea = document.getElementById('uploadArea');
-const fileInput = document.getElementById('fileInput');
 const analysisResults = document.getElementById('analysisResults');
 const aiSummary = document.getElementById('aiSummary');
 const quizSection = document.getElementById('quizSection');
@@ -10,16 +9,87 @@ const sampleImage = document.querySelector('.sample-image');
 // 샘플 데이터
 const sampleData = {
   sample: {
-    keyConcepts: ['주요 개념 1', '주요 개념 2', '주요 개념 3', '주요 개념 4'],
-    mainContent: '업로드된 노트의 핵심 내용을 AI가 자동으로 분석하여 이해하기 쉽게 요약해드립니다. 복잡한 내용도 주요 포인트만 간추려서 효율적인 학습이 가능합니다.',
+    keyConcepts: ['가정법 현재', '가정법 과거', '가정법 과거완료'],
+    mainContent: '가정법 현재는 If + 주어 + 현재 동사, 주어 + will/can/may + 동사원형의 형태로 미래의 조건을 나타냅니다.\n\n가정법 현재를 강조하고 싶을 때는 If + 주어 + should + 동사원형 구문을 사용할 수 있습니다.\n\n가정법 과거는 현재 사실과 반대되는 상황을 가정하며, If + 주어 + 과거 동사, 주어 + would/should/could/might + 동사원형의 구조를 가집니다.\n\n가정법 과거완료는 과거에 대한 후회나 아쉬움을 표현하며, If + 주어 + had p.p., 주어 + would/should/could/might + have p.p. 형태로 사용됩니다.\n\nIf가 생략되면 주어와 동사의 위치가 바뀌는 도치가 일어나, Had + 주어 + p.p.와 같은 형태로 문장이 시작될 수 있습니다.',
     quizzes: {
       keyword: [
-        { q: '키워드 기반 문제 예시입니다', a: '정답 예시입니다' },
-        { q: '또 다른 키워드 문제입니다', a: '또 다른 정답입니다' }
+        {
+          type: '가정법 현재',
+          questions: [
+            {
+              q: '다음 빈칸에 들어갈 말로 가장 적절한 것은?\n\nIf you ____ hard, you will pass the exam.',
+              options: ['study', 'studied', 'had studied', 'should study'],
+              a: 'study'
+            },
+            {
+              q: '다음 문장의 의미를 가장 잘 설명한 것은?\n\nIf the sun rises in the west, I will change my mind.',
+              options: ['마음을 바꿀 가능성이 높다.', '마음을 바꿀지 고민 중이다.', '마음을 절대로 바꾸지 않겠다.', '상황을 보고 마음을 바꿀 것이다.'],
+              a: '마음을 절대로 바꾸지 않겠다.'
+            },
+            {
+              q: '다음 중 문법적으로 어색한 문장은?',
+              options: ['If it rains tomorrow, the game will be canceled.', 'If I am late, please start without me.', 'If he will call me, I will be happy.', 'If you see him, tell him to come here.'],
+              a: 'If he will call me, I will be happy.'
+            }
+          ]
+        },
+        {
+          type: '가정법 과거',
+          questions: [
+            {
+              q: '다음 문장의 빈칸에 들어갈 가장 알맞은 말은?\n\nIf I ____ a bird, I could fly to you.',
+              options: ['am', 'was', 'were', 'had been'],
+              a: 'were'
+            },
+            {
+              q: '\'내가 돈이 더 있다면, 저 차를 살 텐데.\'를 영어로 가장 잘 표현한 것은?',
+              options: ['If I have more money, I will buy that car.', 'If I had more money, I would buy that car.', 'If I had had more money, I would have bought that car.', 'If I have more money, I would buy that car.'],
+              a: 'If I had more money, I would buy that car.'
+            },
+            {
+              q: '다음 대화의 빈칸에 들어갈 말로 가장 적절한 것은?\n\nA: What would you do if you won the lottery?\nB: I ____ around the world.',
+              options: ['will travel', 'traveled', 'would travel', 'would have traveled'],
+              a: 'would travel'
+            }
+          ]
+        },
+        {
+          type: '가정법 과거완료',
+          questions: [
+            {
+              q: '다음 문장의 빈칸에 들어갈 가장 알맞은 말은?\n\nIf she had studied harder, she ____ the exam.',
+              options: ['would pass', 'will pass', 'would have passed', 'passed'],
+              a: 'would have passed'
+            },
+            {
+              q: '\'Had I known the truth, I would have acted differently.\'와 의미가 같은 문장은?',
+              options: ['If I knew the truth, I would act differently.', 'If I had known the truth, I would have acted differently.', 'When I knew the truth, I acted differently.', 'If I know the truth, I will act differently.'],
+              a: 'If I had known the truth, I would have acted differently.'
+            },
+            {
+              q: '다음 대화의 빈칸에 가장 적절한 응답은?\n\nA: I\'m sorry I missed your party yesterday.\nB: It\'s okay. If you had come, you ____ a great time.',
+              options: ['would have', 'would have had', 'would have been', 'would had'],
+              a: 'would have had'
+            }
+          ]
+        }
       ],
       note: [
-        { q: '백지노트 기반 문제 예시입니다', a: '상세한 정답 설명입니다' },
-        { q: '응용 문제 예시입니다', a: '단계별 풀이입니다' }
+        {
+          q: '다음 중 문법적으로 올바른 문장은 무엇인가요?',
+          options: ['If I was you, I would accept the offer.', 'If I were you, I would accept the offer.', 'If I am you, I would accept the offer.', 'If I had been you, I would accept the offer.'],
+          a: 'If I were you, I would accept the offer.'
+        },
+        {
+          q: '다음 문장의 빈칸에 들어갈 가장 알맞은 말은 무엇인가요?\n\nIf it ____ yesterday, we would have gone for a picnic.',
+          options: ['had not rained', 'did not rain', 'were not raining', 'does not rain'],
+          a: 'had not rained'
+        },
+        {
+          q: '다음 문장을 If를 사용하여 다시 썼을 때 가장 올바른 것은 무엇인가요?\n\nShould you need any help, please do not hesitate to contact me.',
+          options: ['If you needed any help, please do not hesitate to contact me.', 'If you had needed any help, please do not hesitate to contact me.', 'If you need any help, please do not hesitate to contact me.', 'If you should need any help, please do not hesitate to contact me.'],
+          a: 'If you should need any help, please do not hesitate to contact me.'
+        }
       ]
     }
   }
@@ -36,10 +106,6 @@ function setupDragAndDrop() {
   uploadArea.addEventListener('dragover', handleDragOver);
   uploadArea.addEventListener('drop', handleDrop);
   uploadArea.addEventListener('dragleave', handleDragLeave);
-  uploadArea.addEventListener('click', () => fileInput.click());
-
-  // 파일 입력 설정
-  fileInput.addEventListener('change', handleFileSelect);
 }
 
 let dragElement = null;
@@ -129,31 +195,54 @@ function handleDrop(e) {
   }
 }
 
-function handleFileSelect(e) {
-  const file = e.target.files[0];
-  if (file && file.type.startsWith('image/')) {
-    // 실제 파일 업로드시에는 샘플 데이터로 처리
-    processImage('sample');
-  }
-}
 
 // 이미지 처리 및 분석 시뮬레이션
 function processImage(sampleType) {
-  // 분석 결과 영역 표시
-  analysisResults.style.display = 'block';
-  analysisResults.classList.add('fade-in-up');
+  // 드래그 영역만 애니메이션으로 제거 (샘플 이미지는 유지)
+  const uploadAreaCenter = document.getElementById('uploadArea');
 
-  // 스크롤 이동
-  analysisResults.scrollIntoView({ behavior: 'smooth' });
+  if (uploadAreaCenter) {
+    // 슬라이드 아웃 애니메이션 클래스 추가
+    uploadAreaCenter.classList.add('slide-out-right');
+
+    // 애니메이션 완료 후 드래그 영역만 숨기기
+    setTimeout(() => {
+      uploadAreaCenter.style.display = 'none';
+
+      // OCR 섹션을 중앙에 표시
+      const ocrSection = document.querySelector('.ocr-section');
+      if (ocrSection) {
+        ocrSection.classList.add('ocr-center');
+        analysisResults.style.display = 'block';
+        analysisResults.classList.add('fade-in-up');
+
+        // 스크롤 이동
+        analysisResults.scrollIntoView({ behavior: 'smooth' });
+      }
+    }, 600);
+  }
 
   // OCR 진행률 애니메이션
   setTimeout(() => {
     showAIAnalysis(sampleType);
-  }, 3000);
+  }, 3600); // 애니메이션 시간 고려하여 조정
 }
 
 function showAIAnalysis(sampleType) {
   const data = sampleData[sampleType];
+
+  // OCR 섹션 숨기기 (텍스트와 로딩 스피너)
+  const ocrSection = document.querySelector('.ocr-section');
+  if (ocrSection) {
+    ocrSection.style.display = 'none';
+  }
+
+  // 다운로드 버튼 표시
+  const downloadBtn = document.getElementById('downloadBtn');
+  if (downloadBtn) {
+    downloadBtn.style.display = 'inline-flex';
+    downloadBtn.classList.add('fade-in-up');
+  }
 
   // AI 요약 표시
   aiSummary.style.display = 'block';
@@ -182,6 +271,10 @@ function showAIAnalysis(sampleType) {
   setTimeout(() => {
     mindmapSection.style.display = 'block';
     mindmapSection.classList.add('fade-in-up');
+    // 마인드맵 초기화
+    if (window.initializeMindmap) {
+      setTimeout(window.initializeMindmap, 100);
+    }
   }, 2000);
 }
 
@@ -197,13 +290,35 @@ function setupQuizButtons(quizzes) {
 
       // 퀴즈 미리보기 표시
       const quizType = btn.dataset.type;
-      const quiz = quizzes[quizType][0]; // 첫 번째 퀴즈만 표시
+      let quiz, title;
+
+      if (quizType === 'keyword') {
+        // 키워드별 퀴즈 - 첫 번째 타입의 첫 번째 문제
+        quiz = quizzes.keyword[0].questions[0];
+        title = `${quizzes.keyword[0].type} 퀴즈`;
+      } else if (quizType === 'note') {
+        // 종합 퀴즈 - 첫 번째 문제
+        quiz = quizzes.note[0];
+        title = '종합 퀴즈';
+      }
+
+      let optionsHtml = '';
+      if (quiz.options) {
+        optionsHtml = quiz.options.map((option, index) =>
+          `<div class="quiz-option">${index + 1}. ${option}</div>`
+        ).join('');
+      }
 
       quizPreview.innerHTML = `
         <div class="quiz-item">
-          <h5>샘플 퀴즈</h5>
-          <p><strong>Q:</strong> ${quiz.q}</p>
-          <p><strong>A:</strong> ${quiz.a}</p>
+          <h5>${title}</h5>
+          <div class="quiz-question">
+            <p><strong>Q:</strong> ${quiz.q.replace(/\n/g, '<br>')}</p>
+            ${optionsHtml}
+            <div class="quiz-answer" style="margin-top: 1rem; padding: 1rem; background: var(--gray-50); border-radius: 8px;">
+              <p><strong>정답:</strong> ${quiz.a}</p>
+            </div>
+          </div>
           <button class="quiz-start-btn" onclick="alert('실제 서비스에서는 퀴즈가 시작됩니다!')">퀴즈 시작하기</button>
         </div>
       `;
@@ -289,14 +404,157 @@ function setupScrollAnimations() {
   });
 }
 
-// 마인드맵 버튼 이벤트
-function setupMindmapButton() {
-  const mindmapBtn = document.querySelector('.mindmap-btn');
-  if (mindmapBtn) {
-    mindmapBtn.addEventListener('click', () => {
-      alert('실제 서비스에서는 마인드맵 관리 페이지로 이동합니다!');
-    });
+// 인터랙티브 마인드맵 설정
+function setupInteractiveMindmap() {
+  const mindmapData = {
+    nodes: [
+      { id: 'center', text: '핵심 주제', x: 400, y: 300, type: 'center' },
+      { id: 'concept1', text: '주요 개념 1', x: 200, y: 150, type: 'branch' },
+      { id: 'concept2', text: '주요 개념 2', x: 600, y: 150, type: 'branch' },
+      { id: 'concept3', text: '주요 개념 3', x: 200, y: 450, type: 'branch' },
+      { id: 'concept4', text: '주요 개념 4', x: 600, y: 450, type: 'branch' }
+    ],
+    connections: [
+      { from: 'center', to: 'concept1' },
+      { from: 'center', to: 'concept2' },
+      { from: 'center', to: 'concept3' },
+      { from: 'center', to: 'concept4' }
+    ]
+  };
+
+  let isDragging = false;
+  let draggedNode = null;
+  let offsetX = 0;
+  let offsetY = 0;
+
+  function createMindmap() {
+    const svg = document.getElementById('mindmapSvg');
+    const connectionsGroup = document.getElementById('connections');
+    const nodesGroup = document.getElementById('nodes');
+
+    if (!svg) return;
+
+    // 연결선 그리기
+    function drawConnections() {
+      connectionsGroup.innerHTML = '';
+      mindmapData.connections.forEach(conn => {
+        const fromNode = mindmapData.nodes.find(n => n.id === conn.from);
+        const toNode = mindmapData.nodes.find(n => n.id === conn.to);
+
+        if (fromNode && toNode) {
+          const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+          line.setAttribute('x1', fromNode.x);
+          line.setAttribute('y1', fromNode.y);
+          line.setAttribute('x2', toNode.x);
+          line.setAttribute('y2', toNode.y);
+          line.setAttribute('class', 'mindmap-connection');
+          connectionsGroup.appendChild(line);
+        }
+      });
+    }
+
+    // 노드 그리기
+    function drawNodes() {
+      nodesGroup.innerHTML = '';
+      mindmapData.nodes.forEach(node => {
+        // 노드 그룹 생성
+        const nodeGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        nodeGroup.setAttribute('class', `mindmap-node ${node.type}`);
+        nodeGroup.setAttribute('data-id', node.id);
+        nodeGroup.style.cursor = 'move';
+
+        // 원 또는 타원
+        const shape = document.createElementNS('http://www.w3.org/2000/svg',
+          node.type === 'center' ? 'circle' : 'ellipse');
+
+        if (node.type === 'center') {
+          shape.setAttribute('cx', node.x);
+          shape.setAttribute('cy', node.y);
+          shape.setAttribute('r', 50);
+        } else {
+          shape.setAttribute('cx', node.x);
+          shape.setAttribute('cy', node.y);
+          shape.setAttribute('rx', 80);
+          shape.setAttribute('ry', 30);
+        }
+        shape.setAttribute('class', 'node-shape');
+
+        // 텍스트
+        const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        text.setAttribute('x', node.x);
+        text.setAttribute('y', node.y);
+        text.setAttribute('text-anchor', 'middle');
+        text.setAttribute('dominant-baseline', 'central');
+        text.setAttribute('class', 'node-text');
+        text.textContent = node.text;
+
+        nodeGroup.appendChild(shape);
+        nodeGroup.appendChild(text);
+        nodesGroup.appendChild(nodeGroup);
+
+        // 드래그 이벤트 추가
+        nodeGroup.addEventListener('mousedown', (e) => startDrag(e, node));
+      });
+    }
+
+    function startDrag(e, node) {
+      isDragging = true;
+      draggedNode = node;
+      const rect = svg.getBoundingClientRect();
+      offsetX = e.clientX - rect.left - node.x;
+      offsetY = e.clientY - rect.top - node.y;
+
+      document.addEventListener('mousemove', drag);
+      document.addEventListener('mouseup', stopDrag);
+      e.preventDefault();
+    }
+
+    function drag(e) {
+      if (!isDragging || !draggedNode) return;
+
+      const rect = svg.getBoundingClientRect();
+      const newX = e.clientX - rect.left - offsetX;
+      const newY = e.clientY - rect.top - offsetY;
+
+      // SVG 영역 내로 제한
+      draggedNode.x = Math.max(50, Math.min(750, newX));
+      draggedNode.y = Math.max(50, Math.min(550, newY));
+
+      drawConnections();
+      drawNodes();
+    }
+
+    function stopDrag() {
+      isDragging = false;
+      draggedNode = null;
+      document.removeEventListener('mousemove', drag);
+      document.removeEventListener('mouseup', stopDrag);
+    }
+
+    // 초기 그리기
+    drawConnections();
+    drawNodes();
+
+    // 리셋 버튼 이벤트
+    const resetBtn = document.getElementById('mindmapResetBtn');
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        // 원래 위치로 리셋
+        mindmapData.nodes = [
+          { id: 'center', text: '핵심 주제', x: 400, y: 300, type: 'center' },
+          { id: 'concept1', text: '주요 개념 1', x: 200, y: 150, type: 'branch' },
+          { id: 'concept2', text: '주요 개념 2', x: 600, y: 150, type: 'branch' },
+          { id: 'concept3', text: '주요 개념 3', x: 200, y: 450, type: 'branch' },
+          { id: 'concept4', text: '주요 개념 4', x: 600, y: 450, type: 'branch' }
+        ];
+        drawConnections();
+        drawNodes();
+      });
+    }
   }
+
+  // 마인드맵 섹션이 표시될 때 초기화
+  window.initializeMindmap = createMindmap;
 }
 
 // 기능 슬라이더 설정
@@ -549,6 +807,32 @@ function addDynamicStyles() {
     .quiz-item p {
       margin-bottom: 0.75rem;
       color: var(--gray-600);
+      line-height: 1.6;
+    }
+
+    .quiz-question {
+      margin-bottom: 1rem;
+    }
+
+    .quiz-option {
+      padding: 0.5rem 0;
+      color: var(--gray-700);
+      border-bottom: 1px solid var(--gray-100);
+    }
+
+    .quiz-option:last-child {
+      border-bottom: none;
+    }
+
+    .quiz-answer {
+      background: var(--primary-blue-light) !important;
+      border: 1px solid var(--primary-blue);
+    }
+
+    .quiz-answer p {
+      color: var(--primary-blue-dark);
+      font-weight: 600;
+      margin: 0;
     }
 
     .quiz-start-btn {
@@ -576,13 +860,46 @@ function addDynamicStyles() {
   document.head.appendChild(style);
 }
 
+// 샘플 이미지 다운로드 기능
+function setupDownloadButton() {
+  const downloadBtn = document.getElementById('downloadBtn');
+  if (downloadBtn) {
+    downloadBtn.addEventListener('click', () => {
+      // 샘플 이미지를 다운로드
+      const link = document.createElement('a');
+      link.href = '.claude/images/sample.jpg';
+      link.download = '룩노트_샘플_노트.jpg';
+      link.style.display = 'none';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      // 다운로드 피드백
+      const originalText = downloadBtn.innerHTML;
+      downloadBtn.innerHTML = `
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        다운로드 완료!
+      `;
+      downloadBtn.style.background = '#10B981';
+
+      setTimeout(() => {
+        downloadBtn.innerHTML = originalText;
+        downloadBtn.style.background = '';
+      }, 2000);
+    });
+  }
+}
+
 // 초기화
 document.addEventListener('DOMContentLoaded', () => {
   setupDragAndDrop();
   setupSmoothScroll();
   setupScrollAnimations();
-  setupMindmapButton();
+  setupInteractiveMindmap();
   setupFeatureSlider();
+  setupDownloadButton();
   addDynamicStyles();
 
   // 샘플 이미지 드래그 종료 이벤트

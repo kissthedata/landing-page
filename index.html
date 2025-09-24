@@ -5,13 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>룩노트 - AI로 똑똑한 노트 복습</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href=".claude/images/loading.css">
 </head>
 <body>
     <!-- Header -->
     <header class="header">
         <div class="container">
             <div class="logo">
-                <h1>룩노트</h1>
+                <img src=".claude/images/logo_noback.png" alt="룩노트" class="logo-image" style="width: 120px ; height: 120px;">
             </div>
             <nav class="nav">
                 <a href="#features">기능</a>
@@ -38,23 +39,26 @@
     <section id="demo" class="demo-section">
         <div class="container">
             <h3 class="scroll-animate fade-in-up">실제로 체험해보세요</h3>
-            <p class="scroll-animate fade-in-up animate-delay-100">샘플 이미지를 오른쪽 박스로 드래그하면 룩노트의 마법을 경험할 수 있습니다</p>
+            <p class="scroll-animate fade-in-up animate-delay-100">샘플 이미지를 드래그해서 AI 분석을 체험해보세요!</p>
 
-            <div class="demo-container">
-                <div class="sample-images scroll-animate fade-in-left animate-delay-200">
-                    <h4>샘플 노트 이미지</h4>
-                    <div class="sample-single">
-                        <img src=".claude/images/sample.jpg" alt="샘플 노트" class="sample-image" draggable="true" data-sample="sample">
-                    </div>
+            <div class="sample-image-center scroll-animate fade-in-up animate-delay-200">
+                <h4>샘플 노트 이미지</h4>
+                <div class="sample-single">
+                    <img src=".claude/images/sample.jpg" alt="샘플 노트" class="sample-image" draggable="true" data-sample="sample">
                 </div>
+                <button class="download-btn" id="downloadBtn" style="display: none;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21 15V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M7 10L12 15L17 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 15V3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    샘플 이미지 다운로드
+                </button>
+            </div>
 
-                <div class="upload-area scroll-animate fade-in-right animate-delay-300" id="uploadArea">
-                    <div class="upload-content">
-                        <div class="upload-icon"></div>
-                        <p>샘플 이미지를 여기로 드래그하세요</p>
-                        <span>또는 클릭하여 파일을 선택하세요</span>
-                        <input type="file" id="fileInput" accept="image/*" style="display: none;">
-                    </div>
+            <div class="upload-area-center scroll-animate fade-in-up animate-delay-300" id="uploadArea">
+                <div class="upload-content">
+                    <p>샘플 이미지를 여기로 드래그하세요</p>
                 </div>
             </div>
 
@@ -62,16 +66,14 @@
             <div class="analysis-results" id="analysisResults" style="display: none;">
                 <div class="ocr-section">
                     <h4>OCR 검출 중...</h4>
-                    <div class="loading-bar">
-                        <div class="progress"></div>
-                    </div>
+                    <div class="loader"></div>
                 </div>
 
                 <div class="ai-summary" id="aiSummary" style="display: none;">
                     <h4>AI 학습 요약</h4>
                     <div class="summary-content">
                         <div class="summary-box">
-                            <h5>주요 개념</h5>
+                            <h5>핵심 키워드</h5>
                             <ul id="keyConcepts"></ul>
                         </div>
                         <div class="summary-box">
@@ -91,15 +93,16 @@
                 </div>
 
                 <div class="mindmap-section" id="mindmapSection" style="display: none;">
-                    <h4>마인드맵</h4>
-                    <div class="mindmap-container">
-                        <div class="mindmap-preview">
-                            <div class="central-node">핵심 주제</div>
-                            <div class="branch-node branch-1">주요 개념 1</div>
-                            <div class="branch-node branch-2">주요 개념 2</div>
-                            <div class="branch-node branch-3">주요 개념 3</div>
-                        </div>
-                        <button class="mindmap-btn">마인드맵 관리하기</button>
+                    <h4>인터랙티브 마인드맵</h4>
+                    <p class="mindmap-instruction">노드를 드래그해서 이동시킬 수 있습니다!</p>
+                    <div class="mindmap-container" id="mindmapContainer">
+                        <svg class="mindmap-svg" id="mindmapSvg" viewBox="0 0 800 600">
+                            <!-- 연결선들 -->
+                            <g class="connections" id="connections"></g>
+                            <!-- 노드들 -->
+                            <g class="nodes" id="nodes"></g>
+                        </svg>
+                        <button class="mindmap-reset-btn" id="mindmapResetBtn">위치 초기화</button>
                     </div>
                 </div>
             </div>
@@ -117,7 +120,7 @@
                     <div class="slide-content">
                         <div class="phone-showcase scroll-animate fade-in-left">
                             <div class="phone-frame">
-                                <img src=".claude/images/ocr-screen.jpg" alt="OCR 검출 화면" class="app-screen">
+                                <img src=".claude/images/slide1.png" alt="OCR 검출 화면" class="app-screen">
                             </div>
                         </div>
                         <div class="feature-info scroll-animate fade-in-right animate-delay-200">
