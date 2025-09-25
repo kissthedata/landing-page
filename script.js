@@ -375,6 +375,7 @@ function setupScrollAnimations() {
           }
         }
 
+
         // 지연 시간 적용
         const delay = target.classList.contains('animate-delay-100') ? 100 :
                      target.classList.contains('animate-delay-200') ? 200 :
@@ -398,9 +399,39 @@ function setupScrollAnimations() {
     featureSectionObserver.observe(featuresSection);
   }
 
-  // 모든 scroll-animate 요소들을 관찰 (히어로 섹션 포함)
+  // CTA 섹션 순차 애니메이션 함수
+  function animateCTASection() {
+    const ctaElements = document.querySelectorAll('.cta-section .scroll-animate');
+
+    ctaElements.forEach((element, index) => {
+      setTimeout(() => {
+        element.classList.add('animate');
+      }, index * 600); // 각 요소마다 200ms 간격으로 순차 실행
+    });
+  }
+
+  // CTA 섹션을 위한 별도 관찰자
+  const ctaSectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        animateCTASection();
+        ctaSectionObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+
+  // CTA 섹션 관찰
+  const ctaSection = document.querySelector('.cta-section');
+  if (ctaSection) {
+    ctaSectionObserver.observe(ctaSection);
+  }
+
+  // 모든 scroll-animate 요소들을 관찰 (CTA 섹션 제외)
   document.querySelectorAll('.scroll-animate').forEach(el => {
-    observer.observe(el);
+    // CTA 섹션의 요소들은 제외
+    if (!el.closest('.cta-section')) {
+      observer.observe(el);
+    }
   });
 }
 
@@ -639,14 +670,14 @@ function setupFeatureSlider() {
     if (!featuresTitle) return;
 
     const titleRect = featuresTitle.getBoundingClientRect();
-    const windowCenter = window.innerHeight / 4;
+    const windowTriggerPoint = window.innerHeight / 8; // 화면의 1/8 지점 (더 위쪽)
 
-    // "룩노트만의 특별한 기능" 제목이 화면 중앙 근처에 위치할 때만 슬라이드 조작 허용
-    const titleCenter = titleRect.top + (titleRect.height / 4);
-    const distanceFromCenter = Math.abs(titleCenter - windowCenter);
+    // "룩노트만의 특별한 기능" 제목이 화면 상단 근처에 위치할 때만 슬라이드 조작 허용
+    const titleCenter = titleRect.top + (titleRect.height / 2);
+    const distanceFromTrigger = Math.abs(titleCenter - windowTriggerPoint);
 
-    // 제목이 화면 중앙에서 150px 이내에 있을 때만 스크롤 제어 활성화
-    if (distanceFromCenter < 250) {
+    // 제목이 화면 상단 트리거 지점에서 150px 이내에 있을 때만 스크롤 제어 활성화
+    if (distanceFromTrigger < 150) {
       // 슬라이드 영역에서만 기본 스크롤 차단
       e.preventDefault();
       e.stopPropagation();
@@ -892,11 +923,97 @@ function setupDownloadButton() {
   }
 }
 
+// 페이지 새로고침 시 맨 위로 스크롤
+window.addEventListener('beforeunload', () => {
+  window.scrollTo(0, 0);
+});
+
+// 페이지 로드 시에도 맨 위로 스크롤 보장
+if (history.scrollRestoration) {
+  history.scrollRestoration = 'manual';
+}
+
+// 공감 섹션 슬라이더 설정
+function setupEmpathySlider() {
+  const cards = document.querySelectorAll('.empathy-card');
+  const indicators = document.querySelectorAll('.empathy-indicators .indicator');
+  let currentCard = 0;
+  let autoSlideInterval;
+
+  function showCard(index) {
+    // 모든 카드 비활성화
+    cards.forEach((card, i) => {
+      card.classList.remove('active', 'prev');
+      if (i < index) {
+        card.classList.add('prev');
+      } else if (i === index) {
+        card.classList.add('active');
+      }
+    });
+
+    // 인디케이터 업데이트
+    indicators.forEach((indicator, i) => {
+      indicator.classList.toggle('active', i === index);
+    });
+
+    currentCard = index;
+  }
+
+  function nextCard() {
+    const nextIndex = (currentCard + 1) % cards.length;
+    showCard(nextIndex);
+  }
+
+  // 자동 슬라이드 시작
+  function startAutoSlide() {
+    autoSlideInterval = setInterval(nextCard, 3000); // 3초마다 변경
+  }
+
+  // 자동 슬라이드 정지
+  function stopAutoSlide() {
+    if (autoSlideInterval) {
+      clearInterval(autoSlideInterval);
+    }
+  }
+
+  // 인디케이터 클릭 이벤트
+  indicators.forEach((indicator, index) => {
+    indicator.addEventListener('click', () => {
+      stopAutoSlide();
+      showCard(index);
+      setTimeout(startAutoSlide, 5000); // 5초 후 자동 슬라이드 재시작
+    });
+  });
+
+  // 섹션 진입 시 자동 슬라이드 시작
+  const empathySection = document.querySelector('.empathy-section');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        startAutoSlide();
+      } else {
+        stopAutoSlide();
+      }
+    });
+  }, { threshold: 0.5 });
+
+  if (empathySection) {
+    observer.observe(empathySection);
+  }
+
+  // 초기 설정
+  showCard(0);
+}
+
 // 초기화
 document.addEventListener('DOMContentLoaded', () => {
+  // 페이지 로드 완료 후 맨 위로 스크롤
+  window.scrollTo(0, 0);
+
   setupDragAndDrop();
   setupSmoothScroll();
   setupScrollAnimations();
+  setupEmpathySlider();
   setupInteractiveMindmap();
   setupFeatureSlider();
   setupDownloadButton();
